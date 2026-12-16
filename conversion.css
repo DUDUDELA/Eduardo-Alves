@@ -16,6 +16,11 @@
 .offer-top{display:flex;justify-content:space-between}
 .offer h3{font-size:clamp(23px,2.5vw,30px);line-height:1.2;letter-spacing:-.045em;margin:45px 0 15px;max-width:370px}
 .offer p{font-size:14px;line-height:1.65;color:#b8c4d3;max-width:450px}
+.offer .offer-price{margin:5px 0 22px;color:#d4e1f7;font-size:13px}
+.offer-price strong{display:block;color:#fff;font:800 clamp(25px,2.6vw,34px) Manrope,Arial,sans-serif;letter-spacing:-.04em;line-height:1.2}
+.offer-price span{display:block;margin-top:6px;color:#d4e1f7;font-size:16px;font-weight:700}
+.offer-combo{grid-column:1/-1;min-height:245px}
+.offer-combo h3{margin-top:28px;max-width:680px}
 .offer ul{margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .offer li{font-size:11px;color:#d8e5f7;border:1px solid #5573a5;border-radius:30px;padding:7px 10px}
 .offer a{display:inline-block;margin-top:auto;width:max-content;max-width:100%;color:#9cbbff;font-size:13px;font-weight:800;padding-top:14px}
@@ -45,5 +50,5 @@
 .faq summary:focus-visible{outline:2px solid #3979ff;outline-offset:4px}
 @media(max-width:950px){.problem-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.process-grid li:not(:nth-child(3n))::after{display:none}}
 @media(max-width:850px){.hero{padding-top:75px}.hero-layout{grid-template-columns:1fr;gap:38px}.hero h1{max-width:760px}.hero-video{justify-self:start}.header-inner{gap:15px}}
-@media(max-width:600px){.header-cta{font-size:11px;padding:9px 10px}.brand{font-size:11px}.brand-mark{width:32px;height:32px}.hero{padding-top:60px}.hero h1{font-size:clamp(39px,11vw,55px)}.hero-lead{font-size:17px}.hero-video{justify-self:center}.hero-bottom{margin-top:60px}.problem-grid,.offer-grid,.process-grid{grid-template-columns:1fr}.problem-grid article{min-height:0;padding:22px}.problem-grid h3{margin:28px 0 10px}.offer{min-height:0;padding:25px}.offer h3{margin:38px 0 14px}.process-grid li{min-height:0}.process-grid h3{margin:30px 0 9px}.faq summary{font-size:15px}.section-head h2,.split h2{font-size:clamp(36px,9vw,46px)}}
+@media(max-width:600px){.header-cta{font-size:11px;padding:9px 10px}.brand{font-size:11px}.brand-mark{width:32px;height:32px}.hero{padding-top:60px}.hero h1{font-size:clamp(39px,11vw,55px)}.hero-lead{font-size:17px}.hero-video{justify-self:center}.hero-bottom{margin-top:60px}.problem-grid,.offer-grid,.process-grid{grid-template-columns:1fr}.problem-grid article{min-height:0;padding:22px}.problem-grid h3{margin:28px 0 10px}.offer{min-height:0;padding:25px}.offer h3{margin:38px 0 14px}.offer-combo{grid-column:auto}.process-grid li{min-height:0}.process-grid h3{margin:30px 0 9px}.faq summary{font-size:15px}.section-head h2,.split h2{font-size:clamp(36px,9vw,46px)}}
 @media(prefers-reduced-motion:reduce){.offer{transition:none}.offer:hover{transform:none}}
