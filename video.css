@@ -1,0 +1,32 @@
+.hero-video{width:min(100%,330px);justify-self:center;position:relative}
+.hero-video-button{display:block;position:relative;width:100%;height:380px;padding:0;overflow:hidden;border:1px solid #526a91;border-radius:14px 14px 0 0;background:#182438;cursor:pointer;color:#fff}
+.hero-video-button img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.79);transition:transform .35s,filter .35s}
+.hero-video-button:hover img,.hero-video-button:focus-visible img{transform:scale(1.035);filter:brightness(.95)}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#3979ff;color:white;box-shadow:0 8px 32px #0008;font-size:22px;padding-left:4px}
+.video-label{position:absolute;left:15px;bottom:15px;border-radius:4px;background:#0b0e14dd;padding:8px 10px;font-size:10px;font-weight:800;letter-spacing:.12em}
+.hero-video-caption{background:#152036;border:1px solid #526a91;border-top:0;border-radius:0 0 14px 14px;padding:18px 20px}
+.hero-video-caption strong,.hero-video-caption span{display:block}
+.hero-video-caption strong{font:700 15px Manrope,Arial,sans-serif}
+.hero-video-caption span{color:#acbad0;font-size:12px;margin-top:5px}
+.hero-video-caption button{margin-top:13px;padding:0;border:0;background:transparent;color:#91b2ff;font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer;text-align:left}
+.hero-video-caption button:hover{text-decoration:underline}
+.video-dialog{width:min(920px,calc(100% - 32px));max-height:min(92vh,900px);padding:0;border:1px solid #526a91;border-radius:14px;background:#0c131e;color:#fff;box-shadow:0 30px 80px #000b}
+.video-dialog::backdrop{background:#05080dd9;backdrop-filter:blur(7px)}
+.video-dialog-inner{padding:25px}
+.video-dialog-top{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:18px}
+.video-dialog-top span{font-size:10px;font-weight:800;letter-spacing:.14em;color:#8eaff4}
+.video-dialog-top h2{font-size:clamp(20px,3vw,30px);letter-spacing:-.04em;margin:5px 0 0}
+.video-close{background:#202f48;border:1px solid #486184;border-radius:50%;color:white;width:35px;height:35px;cursor:pointer;font-size:25px;line-height:1}
+.video-dialog-body{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:24px}
+.video-dialog video{display:block;width:100%;max-height:min(72vh,680px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:8px}
+.video-dialog-side{align-self:center}
+.video-dialog-side>p:first-child{font-size:11px;font-weight:800;letter-spacing:.14em;color:#92ace0;text-transform:uppercase}
+.video-choice{display:flex;justify-content:space-between;align-items:center;gap:15px;width:100%;padding:16px;margin:10px 0;border:1px solid #39495d;border-radius:7px;background:#151f30;color:#fff;text-align:left;font:700 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.video-choice[aria-pressed="true"]{border-color:#3979ff;background:#183363}
+.video-choice:hover{border-color:#7398e4}
+.video-choice span{font-size:11px;color:#9ab4ec;white-space:nowrap}
+.video-dialog-side .video-context{font-size:14px;line-height:1.6;color:#b3c0d0;margin:22px 0}
+.video-dialog-side>a{font-size:13px;font-weight:800;color:#91b2ff}
+@media(max-width:850px){.hero-video{justify-self:start}.hero-video-button{height:350px}}
+@media(max-width:600px){.hero-video{width:min(100%,290px);justify-self:center}.hero-video-button{height:330px}.video-dialog{width:calc(100% - 20px);max-height:96vh}.video-dialog-inner{padding:13px}.video-dialog-top{margin-bottom:10px}.video-dialog-body{grid-template-columns:1fr;gap:10px}.video-dialog video{height:min(50vh,480px);width:auto;max-width:100%;margin:auto}.video-dialog-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.video-dialog-side>p:first-child,.video-dialog-side .video-context,.video-dialog-side>a{grid-column:1/-1}.video-choice{font-size:12px;padding:10px;margin:0}.video-choice span{display:none}.video-dialog-side .video-context{margin:5px 0}}
+@media(prefers-reduced-motion:reduce){.hero-video-button img{transition:none}.hero-video-button:hover img{transform:none}}
