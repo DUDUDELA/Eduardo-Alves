@@ -8,6 +8,8 @@
   <title>Criação de sites em Vitória da Conquista | EA Design</title>
   <link rel="canonical" href="https://eadesigns.vercel.app/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="EA Design | Sites e atendimento digital">
   <meta property="og:description" content="Sites claros e soluções de IA para sua empresa ser encontrada e atender melhor.">
@@ -23,7 +25,7 @@
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="EA Design, início"><span class="brand-mark">EA</span><span>EA <strong>DESIGN</strong><small>por Eduardo Alves</small></span></a>
+      <a class="brand" href="#inicio"><span class="brand-mark">EA</span><span>EA <strong>DESIGN</strong><small>por Eduardo Alves</small></span></a>
       <nav aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#perguntas">Perguntas</a></nav>
       <a class="header-cta" data-cta="header" href="https://wa.me/5577998260345?text=Ol%C3%A1%2C%20Eduardo.%20Quero%20pedir%20um%20diagn%C3%B3stico%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer">Pedir diagnóstico ↗</a>
     </div>
@@ -42,10 +44,10 @@
           <p class="hero-footnote">Para negócios em Vitória da Conquista e projetos atendidos online.</p>
         </div>
         <div class="hero-video">
-          <button class="hero-video-button" type="button" data-open-video="instagram" aria-label="Assistir Eduardo falando sobre Instagram">
-            <img src="/assets/eduardo-instagram.webp" width="540" height="960" alt="Eduardo Alves apresentando dicas sobre Instagram" fetchpriority="high">
+          <button class="hero-video-button" type="button" data-open-video="instagram" aria-labelledby="video-label">
+            <img src="/assets/eduardo-instagram.webp" width="540" height="960" alt="" fetchpriority="high">
             <span class="video-play" aria-hidden="true">▶</span>
-            <span class="video-label">ASSISTA · 33 SEGUNDOS</span>
+            <span class="video-label" id="video-label">ASSISTA · 33 SEGUNDOS</span>
           </button>
           <div class="hero-video-caption"><strong>Conheça quem faz</strong><span>Eduardo explica como pensa presença digital.</span><button type="button" data-open-video="whatsapp">Ver também: atendimento no WhatsApp ↗</button></div>
         </div>
