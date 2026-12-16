@@ -1,0 +1,47 @@
+:root{--ease-out:cubic-bezier(.2,.75,.25,1);--ease-soft:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+section[id]{scroll-margin-top:92px}
+body{overflow-x:hidden}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-20% -5% auto 45%;height:110%;pointer-events:none;background:radial-gradient(ellipse at center,#2867e521 0,#2867e509 35%,transparent 68%);transform:translate3d(0,var(--hero-shift,0px),0);will-change:transform}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(#83a8ff08 1px,transparent 1px),linear-gradient(90deg,#83a8ff08 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent 25%,#000 100%)}
+.hero-layout{perspective:1100px}
+.hero-video{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .5s var(--ease-out),filter .5s var(--ease-out);filter:drop-shadow(0 25px 36px #02071380)}
+.hero-video:hover{filter:drop-shadow(0 32px 45px #0a2c76aa)}
+.hero-video-button img{transform:scale(1.01);transition:transform .7s var(--ease-soft),filter .5s var(--ease-out)}
+.hero-video-button:hover img,.hero-video-button:focus-visible img{transform:scale(1.055)}
+.video-play{transition:transform .4s var(--ease-soft),box-shadow .4s var(--ease-out)}
+.hero-video-button:hover .video-play,.hero-video-button:focus-visible .video-play{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 12px 38px #3979ff8a}
+.button,.header-cta,.project-info a,.quiet-link,.contact-box a,.content-footer a{transition:transform .35s var(--ease-out),background-color .35s var(--ease-out),color .35s var(--ease-out),border-color .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.button:hover,.header-cta:hover{transform:translateY(-3px);box-shadow:0 15px 35px #1c5fff55}
+.quiet-link:hover,.project-info a:hover,.content-footer a:hover{transform:translateX(3px)}
+.project{transition:padding .4s var(--ease-out),background-color .4s var(--ease-out)}
+.project:hover{padding-left:15px;padding-right:15px;background:#131d2c}
+.project-symbol{transition:transform .55s var(--ease-soft),color .45s var(--ease-out)}
+.project:hover .project-symbol{transform:translateX(5px) rotateY(-8deg);color:#5075b5}
+.content-grid article,.service-grid article,.case-visual{transition:transform .55s var(--ease-soft),box-shadow .55s var(--ease-out),border-color .45s var(--ease-out)}
+.content-grid article:hover{transform:translateY(-7px);box-shadow:0 18px 42px #182a4b20;border-color:#b5c5dc}
+.content-grid article img{transition:transform .7s var(--ease-soft)}
+.content-grid article:hover img{transform:scale(1.025)}
+.service-grid article:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0005;border-color:#4675bc}
+.case-visual:hover{transform:perspective(900px) rotateX(2deg) rotateY(-3deg);box-shadow:0 25px 50px #0005}
+.contact-box a:hover{color:#fff;transform:translateX(4px)}
+.motion-ready .reveal{opacity:0;transform:translate3d(0,28px,0);filter:blur(5px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-soft),filter .8s var(--ease-out);transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .reveal.is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+.motion-ready .hero .eyebrow,.motion-ready .hero h1,.motion-ready .hero-lead,.motion-ready .hero .actions,.motion-ready .hero-video{animation:hero-enter .9s var(--ease-soft) both}
+.motion-ready .hero h1{animation-delay:.1s}
+.motion-ready .hero-lead{animation-delay:.2s}
+.motion-ready .hero .actions{animation-delay:.3s}
+.motion-ready .hero-video{animation-name:hero-video-enter;animation-delay:.2s}
+.motion-ready .hero-video{animation-fill-mode:backwards}
+.motion-ready .content-grid article.reveal.is-visible:hover{transform:translateY(-7px)}
+.motion-ready .service-grid article.reveal.is-visible:hover{transform:translateY(-6px)}
+.video-dialog[open]{animation:dialog-enter .35s var(--ease-soft)}
+.video-dialog[open]::backdrop{animation:backdrop-enter .35s ease-out}
+.case-hero .wrap{animation:hero-enter .8s var(--ease-soft) both}
+@keyframes hero-enter{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes hero-video-enter{from{opacity:0;transform:perspective(900px) translate3d(0,28px,-70px) rotateY(5deg)}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateY(0)}}
+@keyframes dialog-enter{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){.project:hover{padding-left:0;padding-right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-ready .reveal,.motion-ready .reveal.is-visible{opacity:1;transform:none;filter:none;transition:none}.motion-ready .hero .eyebrow,.motion-ready .hero h1,.motion-ready .hero-lead,.motion-ready .hero .actions,.motion-ready .hero-video,.case-hero .wrap,.video-dialog[open],.video-dialog[open]::backdrop{animation:none}.hero-video,.hero-video-button img,.video-play,.button,.header-cta,.project,.project-symbol,.content-grid article,.content-grid article img,.service-grid article,.case-visual,.contact-box a{transition:none!important;transform:none!important}.hero::before{transform:none!important}}
