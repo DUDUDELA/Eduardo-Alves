@@ -27,12 +27,17 @@ if (!reduceMotion.matches) {
   }
 
   const hero = document.querySelector('.hero');
+  const progress = document.querySelector('.scroll-progress');
   let scrollFrame = 0;
-  if (hero) {
+  if (hero || progress) {
     window.addEventListener('scroll', () => {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
-        hero.style.setProperty('--hero-shift', `${Math.min(window.scrollY * 0.16, 85)}px`);
+        if (hero) hero.style.setProperty('--hero-shift', `${Math.min(window.scrollY * 0.12, 70)}px`);
+        if (progress) {
+          const available = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.transform = `scaleX(${available > 0 ? Math.min(window.scrollY / available, 1) : 0})`;
+        }
         scrollFrame = 0;
       });
     }, { passive: true });

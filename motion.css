@@ -46,3 +46,31 @@ body{overflow-x:hidden}
 @keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
 @media(max-width:850px){.project:hover{padding-left:0;padding-right:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-ready .reveal,.motion-ready .reveal.is-visible{opacity:1;transform:none;filter:none;transition:none}.motion-ready .hero .eyebrow,.motion-ready .hero h1,.motion-ready .hero-lead,.motion-ready .hero .actions,.motion-ready .hero-video,.case-hero .wrap,.video-dialog[open],.video-dialog[open]::backdrop{animation:none}.hero-video,.hero-video-button img,.video-play,.button,.header-cta,.project,.project-symbol,.content-grid article,.content-grid article img,.service-grid article,.case-visual,.contact-box a{transition:none!important;transform:none!important}.hero::before{transform:none!important}}
+
+/* A small set of repeated motion cues ties the long page together. */
+.scroll-progress{position:fixed;inset:0 auto auto 0;width:100%;height:3px;z-index:20;pointer-events:none;background:#3374f0;transform:scaleX(0);transform-origin:left center;box-shadow:0 0 15px #3374f088}
+.site-header nav a{position:relative;transition:color .25s ease}
+.site-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:#3374f0;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-soft)}
+.site-header nav a:hover::after,.site-header nav a:focus-visible::after{transform:scaleX(1)}
+.section-head h2::after{content:"";display:block;width:54px;height:3px;margin-top:22px;background:#3374f0;transform:scaleX(0);transform-origin:left;transition:transform .8s .22s var(--ease-soft)}
+.section-head.reveal.is-visible h2::after{transform:scaleX(1)}
+.problem-grid article,.process-grid li,.segment-list article,.offer{transition:transform .45s var(--ease-soft),border-color .35s ease,box-shadow .45s var(--ease-out),background-color .35s ease}
+.problem-grid article:hover,.process-grid li:hover{transform:translateY(-5px);box-shadow:0 15px 32px #061b3a18}
+.segment-list article:hover{transform:translateX(8px)}
+.offer{position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 22%,#ffffff0b 50%,transparent 74%);transform:translateX(-120%);transition:transform .85s var(--ease-soft)}
+.offer:hover::after{transform:translateX(120%)}
+.offer a{position:relative;z-index:1;transition:color .25s ease,transform .3s var(--ease-soft)}
+.offer a:hover{transform:translateX(4px)}
+.founder-image{transition:transform .6s var(--ease-soft),box-shadow .6s var(--ease-soft)}
+.founder-image:hover{transform:translateY(-5px);box-shadow:22px 27px 0 #3374f0}
+.founder-image img{transition:transform .85s var(--ease-soft)}
+.founder-image:hover img{transform:scale(1.035)}
+.faq details{transition:background-color .35s ease,padding .35s var(--ease-soft)}
+.faq details[open]{background:#1b2635;padding-left:14px}
+.motion-ready .problem-grid article.reveal.is-visible:hover,.motion-ready .process-grid li.reveal.is-visible:hover{transform:translateY(-5px)}
+.motion-ready .segment-list article.reveal.is-visible:hover{transform:translateX(8px)}
+.motion-ready .founder-image.reveal.is-visible:hover{transform:translateY(-5px)}
+@media(max-width:850px){.problem-grid article:hover,.process-grid li:hover,.segment-list article:hover,.founder-image:hover{transform:none}.offer::after{display:none}}
+@media(max-width:850px){.motion-ready .problem-grid article.reveal.is-visible:hover,.motion-ready .process-grid li.reveal.is-visible:hover,.motion-ready .segment-list article.reveal.is-visible:hover,.motion-ready .founder-image.reveal.is-visible:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.scroll-progress,.section-head h2::after{display:none}.site-header nav a,.site-header nav a::after,.problem-grid article,.process-grid li,.segment-list article,.offer,.offer::after,.offer a,.founder-image,.founder-image img,.faq details{transition:none!important;transform:none!important}}
