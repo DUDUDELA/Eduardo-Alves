@@ -1,5 +1,41 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const projectList = document.querySelector('.project-list');
+const projectCards = projectList ? [...projectList.querySelectorAll('.project')] : [];
+if (projectList && projectCards.length > 1) {
+  const controls = document.querySelector('.project-controls');
+  const counter = controls.querySelector('b');
+  let active = 0;
+  let carouselFrame = 0;
+  document.documentElement.classList.add('project-carousel-ready');
+  const updateActive = () => {
+    const center = projectList.getBoundingClientRect().left + projectList.clientWidth / 2;
+    let closest = Infinity;
+    projectCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      if (distance < closest) { closest = distance; active = index; }
+    });
+    projectCards.forEach((card, index) => card.classList.toggle('is-active', index === active));
+    counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(projectCards.length).padStart(2, '0')}`;
+    controls.querySelector('.project-prev').disabled = active === 0;
+    controls.querySelector('.project-next').disabled = active === projectCards.length - 1;
+    carouselFrame = 0;
+  };
+  const goTo = (index) => {
+    const card = projectCards[Math.max(0, Math.min(index, projectCards.length - 1))];
+    const left = card.offsetLeft - (projectList.clientWidth - card.offsetWidth) / 2;
+    projectList.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  };
+  controls.querySelector('.project-prev').addEventListener('click', () => goTo(active - 1));
+  controls.querySelector('.project-next').addEventListener('click', () => goTo(active + 1));
+  projectList.addEventListener('scroll', () => {
+    if (!carouselFrame) carouselFrame = requestAnimationFrame(updateActive);
+  }, { passive: true });
+  window.addEventListener('resize', updateActive, { passive: true });
+  updateActive();
+}
+
 if (!reduceMotion.matches) {
   document.documentElement.classList.add('motion-ready');
 
@@ -64,5 +100,34 @@ if (!reduceMotion.matches) {
         card.style.setProperty('--tilt-y', '0deg');
       });
     }
+  }
+
+  const wordParts = [...document.querySelectorAll('[data-scramble]')];
+  const brandReveal = document.querySelector('.brand-reveal');
+  if (brandReveal && wordParts.length) {
+    let played = false;
+    const play = () => {
+      if (played) return;
+      played = true;
+      const glyphs = 'EA/<>01';
+      const start = performance.now();
+      const duration = 700;
+      const frame = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        wordParts.forEach((part) => {
+          const target = part.dataset.scramble;
+          const fixed = Math.floor(target.length * progress);
+          part.textContent = target.split('').map((character, index) => index < fixed || character === ' ' ? character : glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
+        });
+        if (progress < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    if ('IntersectionObserver' in window) {
+      const brandObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) { play(); brandObserver.disconnect(); }
+      }, { threshold: 0.65 });
+      brandObserver.observe(brandReveal);
+    } else play();
   }
 }
