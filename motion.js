@@ -4,7 +4,7 @@ if (!reduceMotion.matches) {
   document.documentElement.classList.add('motion-ready');
 
   const revealItems = document.querySelectorAll(
-    '.section-head, .problem-grid article, .offer-grid article, .segment-list article, .project, .process-grid li, .content-grid article, .faq details, .contact .split > div'
+    '.section-head, .problem-grid article, .offer-grid article, .segment-list article, .project, .founder-image, .founder-copy, .process-grid li, .content-grid article, .faq details, .contact .split > div'
   );
 
   revealItems.forEach((item, index) => {
